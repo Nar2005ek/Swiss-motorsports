@@ -12,7 +12,7 @@ import {
   Trash2,
 } from "lucide-react"
 import { toast } from "sonner"
-import { deleteDeal, reorderDeals } from "@/app/admin/(dashboard)/deals/actions"
+import { deleteDeal, reorderDeals, setDealStatus } from "@/app/admin/(dashboard)/deals/actions"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -102,6 +102,41 @@ export function DealsTable({ deals }: { deals: Deal[] }) {
       setDirty(false)
       router.refresh()
     })
+  }
+
+  function changeStatus(deal: Deal) {
+    const status = deal.status === "active" ? "hidden" : "active"
+    startTransition(async () => {
+      try {
+        const result = await setDealStatus(deal.id, status)
+        if (result.error) {
+          toast.error(result.error)
+          return
+        }
+        toast.success(status === "active" ? "Special activated" : "Special deactivated")
+      } catch {
+        toast.error("Could not change the special's status. Please try again.")
+      } finally {
+        router.refresh()
+      }
+    })
+  }
+
+  function visibilityButton(deal: Deal, className?: string) {
+    if (deal.status !== "active" && deal.status !== "hidden") return null
+
+    return (
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className={className}
+        disabled={isPending || isSavingOrder || dirty || dragIndex !== null}
+        onClick={() => changeStatus(deal)}
+      >
+        {deal.status === "active" ? "Deactivate" : "Activate"}
+      </Button>
+    )
   }
 
   function confirmDelete() {
@@ -206,6 +241,7 @@ export function DealsTable({ deals }: { deals: Deal[] }) {
                 <ArrowDown className="size-4" />
                 Down
               </Button>
+              {visibilityButton(deal, "min-h-10")}
               <Button asChild size="sm" variant="outline" className="min-h-10">
                 <Link href={`/admin/deals/${deal.id}`}>
                   <Pencil className="size-4" />
@@ -297,6 +333,7 @@ export function DealsTable({ deals }: { deals: Deal[] }) {
                 </td>
                 <td className="px-3 py-3 text-right">
                   <div className="flex justify-end gap-1">
+                    {visibilityButton(deal)}
                     <Button asChild size="icon" variant="ghost" className="size-9">
                       <Link href={`/admin/deals/${deal.id}`}>
                         <Pencil className="size-4" />
