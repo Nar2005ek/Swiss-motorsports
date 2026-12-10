@@ -15,21 +15,7 @@ export function AnnouncementBar() {
             Follow us for exclusive lease specials and daily inventory updates.
           </p>
 
-          {/* Instagram links */}
           <div className="flex items-center gap-3 text-sm font-medium sm:gap-4">
-            <a
-              href="https://instagram.com/artbrokerss"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-1 text-white transition-colors duration-200 hover:text-accent"
-              aria-label="Follow @artbrokerss on Instagram"
-            >
-              <InstagramIcon />
-              <span>@artbrokerss</span>
-            </a>
-
-            <span className="text-foreground/40">|</span>
-
             <a
               href="https://instagram.com/swiss.motorsports"
               target="_blank"

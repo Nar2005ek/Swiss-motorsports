@@ -60,7 +60,6 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
               <Row label="Vehicle Type" value={app.vehicle_type} />
               <Row label="Interested Vehicle" value={app.interested_vehicle} />
               <Row label="Down Payment" value={money(app.down_payment)} />
-              <Row label="Desired Monthly Payment" value={money(app.monthly_payment)} />
             </dl>
           </CardContent>
         </Card>
@@ -100,6 +99,7 @@ export default async function ApplicationDetailPage({ params }: { params: Promis
               <Row label="ZIP Code" value={app.zip_code} />
               <Row label="Residence" value={app.residence} />
               <Row label="Time at Address" value={app.years_months_at_address} />
+              <Row label="Monthly Rent" value={money(app.monthly_payment)} />
             </dl>
           </CardContent>
         </Card>

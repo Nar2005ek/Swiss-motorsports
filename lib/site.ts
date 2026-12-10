@@ -4,22 +4,22 @@ export const siteConfig = {
   siteUrl: "https://swiss-motorsports.vercel.app",
   phone: "(818) 270-0330",
   phoneHref: "tel:+18182700330",
-  email: "info@swissmotorsports.com",
-  emailHref: "mailto:info@swissmotorsports.com",
+  email: "swiss.motorsportss@gmail.com",
+  emailHref: "mailto:swiss.motorsportss@gmail.com",
   instagram: "https://instagram.com/swiss.motorsports",
   /** Street address lines for display */
-  streetAddress: "1305 E Colorado St",
+  streetAddress: "1305 E Colorado Unit E",
   addressLocality: "Glendale",
   addressRegion: "CA",
-  postalCode: "91205",
+  postalCode: "91202",
   addressCountry: "USA",
   /** Multi-line display string */
-  address: "1305 E Colorado St",
-  cityStateZip: "Glendale, CA 91205",
+  address: "1305 E Colorado Unit E",
+  cityStateZip: "Glendale, CA 91202",
   addressCountryLine: "USA",
   /** Google Maps directions link */
   mapsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=1305+E+Colorado+St%2C+Glendale%2C+CA+91205",
+    "https://www.google.com/maps/dir/?api=1&destination=1305+E+Colorado+Unit+E%2C+Glendale%2C+CA+91202",
   hours: [
     { day: "Monday–Friday", time: "10:00 AM–5:00 PM" },
     { day: "Saturday", time: "Closed" },

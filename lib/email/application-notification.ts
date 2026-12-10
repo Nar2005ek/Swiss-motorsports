@@ -94,7 +94,7 @@ function buildSections(app: ApplicationEmailPayload) {
         ["ZIP", app.zip_code],
         ["Residence", app.residence],
         ["Time at Address", app.years_months_at_address],
-        ["Monthly Housing Payment", app.monthly_payment],
+        ["Monthly Rent", app.monthly_payment],
       ],
     },
     {

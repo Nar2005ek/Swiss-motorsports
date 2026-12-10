@@ -251,7 +251,7 @@ export function CreditApplicationForm({ defaultVehicle }: { defaultVehicle?: str
             />
           </Field>
           <Field
-            label="Monthly Housing Payment (USD)"
+            label="Monthly Rent (USD)"
             name="monthly_payment"
             required
             error={errors.monthly_payment}
