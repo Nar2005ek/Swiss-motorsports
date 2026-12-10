@@ -14,7 +14,12 @@ export const dynamic = "force-dynamic"
 
 async function getDeal(id: string): Promise<Deal | null> {
   const supabase = await createClient()
-  const { data } = await supabase.from("deals").select("*").eq("id", id).single()
+  const { data } = await supabase
+    .from("deals")
+    .select("*")
+    .eq("id", id)
+    .neq("status", "hidden")
+    .single()
   return (data as Deal) ?? null
 }
 

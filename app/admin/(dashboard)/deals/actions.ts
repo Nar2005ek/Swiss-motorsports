@@ -24,6 +24,13 @@ async function requireAuth() {
   return supabase
 }
 
+function revalidateDeals(id?: string | null) {
+  revalidatePath("/admin/deals")
+  revalidatePath("/specials")
+  revalidatePath("/")
+  if (id) revalidatePath(`/specials/${id}`)
+}
+
 export async function saveDeal(formData: FormData) {
   const supabase = await requireAuth()
 
@@ -66,9 +73,26 @@ export async function saveDeal(formData: FormData) {
     if (error) return { error: error.message }
   }
 
-  revalidatePath("/admin/deals")
-  revalidatePath("/specials")
-  revalidatePath("/")
+  revalidateDeals(id)
+  return { success: true }
+}
+
+export async function setDealStatus(id: string, status: "active" | "hidden") {
+  const supabase = await requireAuth()
+  if (status !== "active" && status !== "hidden") return { error: "Invalid special status" }
+
+  const previousStatus = status === "active" ? "hidden" : "active"
+  const { data, error } = await supabase
+    .from("deals")
+    .update({ status })
+    .eq("id", id)
+    .eq("status", previousStatus)
+    .select("id")
+    .maybeSingle()
+
+  if (error) return { error: error.message }
+  revalidateDeals(id)
+  if (!data) return { error: "This special changed or is no longer available." }
   return { success: true }
 }
 
@@ -76,9 +100,7 @@ export async function deleteDeal(id: string) {
   const supabase = await requireAuth()
   const { error } = await supabase.from("deals").delete().eq("id", id)
   if (error) return { error: error.message }
-  revalidatePath("/admin/deals")
-  revalidatePath("/specials")
-  revalidatePath("/")
+  revalidateDeals(id)
   return { success: true }
 }
 
